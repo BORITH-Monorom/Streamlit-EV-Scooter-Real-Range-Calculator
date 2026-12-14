@@ -1,0 +1,19 @@
+[project]
+name = "streamlit-vehicle-calculator"
+version = "0.1.0"
+description = "Real-world EV scooter range and EV vs fuel cost calculator for Cambodia"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "pandas>=3.1.2",
+    "streamlit>=1.68.0",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]

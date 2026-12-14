@@ -1,0 +1,139 @@
+"""Simple English / Khmer (EN / ខ្មែរ) translations for the UI."""
+
+TRANSLATIONS: dict[str, dict[str, str]] = {
+    "en": {
+        "app_title": "EV Scooter Real Range Calculator",
+        "app_subtitle": (
+            "Estimate real-world electric scooter range, daily battery usage, "
+            "and Cambodia electricity vs fuel savings."
+        ),
+        "brand": "Brand",
+        "model": "Model",
+        "custom_specs": "Custom Specs",
+        "custom": "Custom",
+        "battery_type": "Battery Type",
+        "riding_load": "Riding Load",
+        "edit_specs_expander": "Edit Battery, Motor & Energy Prices (KHR)",
+        "voltage": "Voltage (V)",
+        "motor": "Motor (W)",
+        "edc_rate": "EDC Rate (KHR/kWh)",
+        "capacity": "Capacity (Ah)",
+        "fuel_price": "Fuel Price (KHR/Liter)",
+        "riding_conditions": "Riding Conditions",
+        "cruising_speed": "Cruising Speed (km/h · max {max_speed} for {motor_w}W)",
+        "speed_zones": (
+            "Active: **{mode}** · Eco: {min_s}–{eco_max} | "
+            "Normal: {norm_min}–{norm_max} | Top Speed: {top_min}–{max_s} km/h"
+        ),
+        "road_traffic": "Road & Traffic",
+        "daily_commute": "Daily Commute (km/day)",
+        "include_batt_service": "Include Battery Replacement & Service",
+        "include_batt_service_help": (
+            "Adds EV battery replacement reserve + brake/tire service vs Fuel bike oil/service."
+        ),
+        "usable": "usable",
+        "real_range": "Real Range",
+        "one_full_charge": "1 Full Charge",
+        "charge_every": "Charge Every",
+        "charges_needed": "Charges Needed",
+        "days_value": "{days:.1f} days",
+        "charges_per_day_value": "{count}× per day",
+        "battery_label": "{kwh:.2f} kWh battery",
+        "cost_section_title": "EV vs Fuel Running Cost",
+        "ev_per_100km": "EV (per 100 km)",
+        "fuel_per_100km": "Fuel Bike (per 100 km)",
+        "one_year_savings": "1-Year Savings",
+        "one_year_diff": "1-Year Difference",
+        "per_year": "/ yr",
+        "caption_incl_batt": (
+            "Includes battery replacement reserve ({batt:,.0f} ៛/100km) "
+            "+ service ({ev_svc:,.0f} ៛ EV vs {fuel_svc:,.0f} ៛ Fuel)."
+        ),
+        "caption_energy_only": "Energy cost only (electricity vs fuel, excluding battery replacement and service).",
+        "month_axis": "Month",
+        "chart_ev": "EV Bike (KHR)",
+        "chart_fuel": "Fuel Bike (KHR)",
+    },
+    "km": {
+        "app_title": "កម្មវិធីគណនាចម្ងាយម៉ូតូអគ្គិសនី",
+        "app_subtitle": (
+            "ប៉ាន់ស្មានចម្ងាយបើកបរជាក់ស្តែង ការប្រើប្រាស់អាគុយប្រចាំថ្ងៃ "
+            "និងការសន្សំថ្លៃភ្លើងធៀបនឹងសាំងនៅកម្ពុជា។"
+        ),
+        "brand": "ម៉ាក",
+        "model": "ម៉ូដែល",
+        "custom_specs": "បញ្ចូលលក្ខណៈខ្លួនឯង",
+        "custom": "ផ្ទាល់ខ្លួន",
+        "battery_type": "ប្រភេទអាគុយ",
+        "riding_load": "ទម្ងន់អ្នកជិះ",
+        "edit_specs_expander": "កែសម្រួលអាគុយ ម៉ូទ័រ និងតម្លៃភ្លើង/សាំង (រៀល)",
+        "voltage": "វ៉ុល (V)",
+        "motor": "កម្លាំងម៉ូទ័រ (W)",
+        "edc_rate": "តម្លៃភ្លើង EDC (រៀល/kWh)",
+        "capacity": "ទំហំអាគុយ (Ah)",
+        "fuel_price": "តម្លៃសាំង (រៀល/លីត្រ)",
+        "riding_conditions": "ស្ថានភាពបើកបរ",
+        "cruising_speed": "ល្បឿនបើកបរ (km/h · អតិបរមា {max_speed} សម្រាប់ {motor_w}W)",
+        "speed_zones": (
+            "កំពុងជ្រើស៖ **{mode}** · សន្សំសំចៃ: {min_s}–{eco_max} | "
+            "ធម្មតា: {norm_min}–{norm_max} | ល្បឿនខ្ពស់: {top_min}–{max_s} km/h"
+        ),
+        "road_traffic": "ស្ថានភាពផ្លូវ និងចរាចរណ៍",
+        "daily_commute": "ចម្ងាយជិះប្រចាំថ្ងៃ (km/ថ្ងៃ)",
+        "include_batt_service": "គិតបញ្ចូលថ្លៃដូរអាគុយ និងសេវាថែទាំ",
+        "include_batt_service_help": (
+            "បូកបញ្ចូលថ្លៃបម្រុងដូរអាគុយ + ហ្វ្រាំង/សំបកកង់ ធៀបនឹងថ្លៃដូរប្រេងម៉ាស៊ីន/សេវាម៉ូតូសាំង។"
+        ),
+        "usable": "ប្រើបានជាក់ស្តែង",
+        "real_range": "ចម្ងាយជាក់ស្តែង",
+        "one_full_charge": "សាកពេញ ១ ដង",
+        "charge_every": "សាកម្តងរៀងរាល់",
+        "charges_needed": "ត្រូវសាកក្នុង ១ ថ្ងៃ",
+        "days_value": "{days:.1f} ថ្ងៃ",
+        "charges_per_day_value": "{count} ដង/ថ្ងៃ",
+        "battery_label": "អាគុយ {kwh:.2f} kWh",
+        "cost_section_title": "ប្រៀបធៀបការចំណាយ៖ ម៉ូតូអគ្គិសនី vs ម៉ូតូសាំង",
+        "ev_per_100km": "ម៉ូតូអគ្គិសនី (ក្នុង 100 km)",
+        "fuel_per_100km": "ម៉ូតូសាំង (ក្នុង 100 km)",
+        "one_year_savings": "សន្សំបានក្នុង ១ ឆ្នាំ",
+        "one_year_diff": "ខុសគ្នាក្នុង ១ ឆ្នាំ",
+        "per_year": "/ ឆ្នាំ",
+        "caption_incl_batt": (
+            "គិតបញ្ចូលថ្លៃបម្រុងដូរអាគុយ ({batt:,.0f} ៛/100km) "
+            "+ សេវាថែទាំ ({ev_svc:,.0f} ៛ អគ្គិសនី vs {fuel_svc:,.0f} ៛ សាំង)។"
+        ),
+        "caption_energy_only": "គិតតែថ្លៃថាមពលប៉ុណ្ណោះ (ភ្លើង vs សាំង មិនគិតថ្លៃដូរអាគុយ និងសេវាថែទាំ)។",
+        "month_axis": "ខែ",
+        "chart_ev": "ម៉ូតូអគ្គិសនី (រៀល)",
+        "chart_fuel": "ម៉ូតូសាំង (រៀល)",
+    },
+}
+
+OPTION_TRANSLATIONS: dict[str, dict[str, str]] = {
+    "en": {},
+    "km": {
+        "Custom Specs": "បញ្ចូលលក្ខណៈខ្លួនឯង",
+        "Lithium (LFP / NMC)": "លីចូម (Lithium)",
+        "Graphene / Lead-Acid": "ក្រាហ្វីន / អាស៊ីត (Graphene / Lead-Acid)",
+        "Solo (1 person ~65 kg)": "ជិះម្នាក់ឯង (~65 kg)",
+        "With Passenger (2 people ~125 kg)": "ជិះឌុបគ្នា ២ នាក់ (~125 kg)",
+        "Flat / Provincial Road": "ផ្លូវរាបស្មើ / ផ្លូវជាតិ",
+        "Phnom Penh Stop-and-Go Traffic": "ចរាចរណ៍ភ្នំពេញ (ឈប់-ទៅញឹកញាប់)",
+        "Bridges / Rough Roads / Heavy Load": "ឡើងស្ពាន / ផ្លូវលំបាក / ដឹកធ្ងន់",
+        "Eco": "សន្សំសំចៃ (Eco)",
+        "Normal": "ធម្មតា (Normal)",
+        "Top Speed": "ល្បឿនខ្ពស់ (Top Speed)",
+    },
+}
+
+
+def t(key: str, lang: str = "en", **kwargs) -> str:
+    """Return translated UI string for the given key and language."""
+    table = TRANSLATIONS.get(lang, TRANSLATIONS["en"])
+    template = table.get(key, TRANSLATIONS["en"][key])
+    return template.format(**kwargs) if kwargs else template
+
+
+def t_option(value: str, lang: str = "en") -> str:
+    """Translate internal option keys (terrain, battery type, speed mode) for display."""
+    return OPTION_TRANSLATIONS.get(lang, {}).get(value, value)
