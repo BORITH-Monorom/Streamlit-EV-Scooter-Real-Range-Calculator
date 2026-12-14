@@ -32,15 +32,18 @@ src/calculator.py     # Pure calculation logic (no Streamlit)
 tests/                # Unit tests for calculator.py
 ```
 
-## Adding a Scooter Model
+## Adding / Updating Models via Google Sheets (No Redeploy Needed)
 
-Add an entry under the brand in `SCOOTER_MODELS_BY_BRAND` in `src/config.py`:
+1. Open Google Sheets and import `data/scooters_template.csv` (**File → Import → Upload**).
+2. Publish it as CSV: **File → Share → Publish to web → select your sheet → Comma-separated values (.csv) → Publish**, then copy the URL.
+3. Paste that URL into **either**:
+   - `GOOGLE_SHEET_CSV_URL` in `src/config.py`, **or**
+   - Streamlit Community Cloud **App Settings → Secrets**:
+     ```toml
+     GOOGLE_SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/.../pub?output=csv"
+     ```
 
-```python
-"Yadea": [
-    {"model": "New Model", "voltage": 72.0, "ah": 38.0, "motor_w": 2000, "battery_type": "Lithium (LFP / NMC)"},
-],
-```
+The app caches the sheet for 5 minutes (`ttl=300`) and automatically falls back to the local presets in `src/config.py` if offline or not configured.
 
 ## How the Estimate Works
 

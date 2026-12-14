@@ -151,6 +151,7 @@ def calculate_scooter_range(
     charge_cost_usd = charge_cost_khr / KHR_PER_USD
 
     battery_spec = BATTERY_REPLACEMENT_SPECS[spec.battery_type]
+    charge_time_hours = (usable_ratio / battery_spec["charge_c_rate"]) + battery_spec["charge_tail_hrs"]
     battery_replacement_khr = total_kwh * battery_spec["cost_khr_per_kwh"]
     ev_battery_reserve_per_100km_khr = battery_replacement_khr / (battery_spec["lifespan_km"] / 100.0)
 
@@ -180,6 +181,7 @@ def calculate_scooter_range(
         estimated_wh_per_km=round(estimated_wh_km, 1),
         charge_cost_khr=round(charge_cost_khr, 0),
         charge_cost_usd=round(charge_cost_usd, 2),
+        charge_time_hours=round(charge_time_hours, 1),
         ev_cost_per_100km_khr=round(ev_cost_per_100km_khr, 0),
         gas_cost_per_100km_khr=round(gas_cost_per_100km_khr, 0),
         savings_per_100km_khr=round(savings_per_100km_khr, 0),

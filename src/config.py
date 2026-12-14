@@ -47,6 +47,7 @@ CHARGER_EFFICIENCY = 0.90
 KHR_PER_USD = 4050.0
 GAS_BIKE_L_PER_100KM = 2.2
 DEFAULT_GAS_PRICE_KHR = 4000.0
+DEFAULT_FUEL_BIKE_PRICE_USD = 2200.0
 
 EV_MAINTENANCE_KHR_PER_100KM = 800.0
 FUEL_MAINTENANCE_KHR_PER_100KM = 3200.0
@@ -55,14 +56,48 @@ BATTERY_REPLACEMENT_SPECS: dict[str, dict[str, float]] = {
     "Graphene / Lead-Acid": {
         "cost_khr_per_kwh": 280_000.0,
         "lifespan_km": 20_000.0,
+        "charge_c_rate": 0.12,
+        "charge_tail_hrs": 0.5,
     },
     "Lithium (LFP / NMC)": {
         "cost_khr_per_kwh": 650_000.0,
         "lifespan_km": 50_000.0,
+        "charge_c_rate": 0.22,
+        "charge_tail_hrs": 0.4,
+    },
+}
+
+# Paste your published Google Sheets CSV URL here (or set GOOGLE_SHEET_CSV_URL in Streamlit Secrets / env)
+# Leave empty ("") to use the local SCOOTER_MODELS_BY_BRAND fallback below.
+GOOGLE_SHEET_CSV_URL = ""
+
+# Official brand / Cambodia distributor reference websites
+# Individual models can also override with their own "source_url" and "notes" keys.
+BRAND_SOURCES: dict[str, dict[str, str]] = {
+    "ONiON": {
+        "distributor": "ONiON Mobility Cambodia",
+        "url": "https://www.onionev.com/",
+    },
+    "Yadea": {
+        "distributor": "Yadea Cambodia (P4V Co., Ltd.)",
+        "url": "https://yadeacambodia.com/",
+    },
+    "Tailg": {
+        "distributor": "TAILG Global / Mekong EV Cambodia",
+        "url": "https://www.tailg.com/",
+    },
+    "Aima": {
+        "distributor": "AIMA Cambodia (Phnom Penh Showroom)",
+        "url": "https://aimacambodia.com/",
+    },
+    "Luyuan": {
+        "distributor": "Luyuan Electric Vehicles",
+        "url": "https://www.luyuangroup.com/",
     },
 }
 
 # Add or edit scooter models manually grouped by brand here (Cambodia market)
+# price_usd values are approximate Cambodia retail guides and can be edited in the UI.
 SCOOTER_MODELS_BY_BRAND: dict[str, list[dict]] = {
     "ONiON": [
         {
@@ -71,6 +106,7 @@ SCOOTER_MODELS_BY_BRAND: dict[str, list[dict]] = {
             "ah": 45.0,
             "motor_w": 2000,
             "battery_type": "Graphene / Lead-Acid",
+            "price_usd": 849.0,
         },
         {
             "model": "X3 Pro (2 Battery)",
@@ -78,6 +114,7 @@ SCOOTER_MODELS_BY_BRAND: dict[str, list[dict]] = {
             "ah": 54.0,
             "motor_w": 2000,
             "battery_type": "Lithium (LFP / NMC)",
+            "price_usd": 1649.0,
         },
         {
             "model": "X1",
@@ -85,15 +122,25 @@ SCOOTER_MODELS_BY_BRAND: dict[str, list[dict]] = {
             "ah": 20.0,
             "motor_w": 1200,
             "battery_type": "Graphene / Lead-Acid",
+            "price_usd": 699.0,
         },
     ],
     "Yadea": [
+        {
+            "model": "GS 70",
+            "voltage": 72.0,
+            "ah": 50.0,
+            "motor_w": 2000,
+            "battery_type": "Graphene / Lead-Acid",
+            "price_usd": 1599.0,
+        },
         {
             "model": "E8S Pro",
             "voltage": 72.0,
             "ah": 38.0,
             "motor_w": 2000,
             "battery_type": "Graphene / Lead-Acid",
+            "price_usd": 1739.0,
         },
         {
             "model": "Voltguard 2",
@@ -101,6 +148,7 @@ SCOOTER_MODELS_BY_BRAND: dict[str, list[dict]] = {
             "ah": 38.0,
             "motor_w": 1500,
             "battery_type": "Graphene / Lead-Acid",
+            "price_usd": 1450.0,
         },
         {
             "model": "T9",
@@ -108,6 +156,7 @@ SCOOTER_MODELS_BY_BRAND: dict[str, list[dict]] = {
             "ah": 38.0,
             "motor_w": 2300,
             "battery_type": "Graphene / Lead-Acid",
+            "price_usd": 1400.0,
         },
         {
             "model": "Y1S",
@@ -115,6 +164,7 @@ SCOOTER_MODELS_BY_BRAND: dict[str, list[dict]] = {
             "ah": 30.0,
             "motor_w": 2000,
             "battery_type": "Lithium (LFP / NMC)",
+            "price_usd": 1550.0,
         },
         {
             "model": "G5",
@@ -122,6 +172,7 @@ SCOOTER_MODELS_BY_BRAND: dict[str, list[dict]] = {
             "ah": 32.0,
             "motor_w": 2300,
             "battery_type": "Lithium (LFP / NMC)",
+            "price_usd": 1309.0,
         },
         {
             "model": "DE3",
@@ -129,6 +180,7 @@ SCOOTER_MODELS_BY_BRAND: dict[str, list[dict]] = {
             "ah": 13.0,
             "motor_w": 500,
             "battery_type": "Graphene / Lead-Acid",
+            "price_usd": 550.0,
         },
     ],
     "Tailg": [
@@ -138,6 +190,7 @@ SCOOTER_MODELS_BY_BRAND: dict[str, list[dict]] = {
             "ah": 48.0,
             "motor_w": 2500,
             "battery_type": "Lithium (LFP / NMC)",
+            "price_usd": 1450.0,
         },
         {
             "model": "GF51",
@@ -145,6 +198,7 @@ SCOOTER_MODELS_BY_BRAND: dict[str, list[dict]] = {
             "ah": 20.0,
             "motor_w": 800,
             "battery_type": "Graphene / Lead-Acid",
+            "price_usd": 750.0,
         },
         {
             "model": "TL-1500",
@@ -152,15 +206,25 @@ SCOOTER_MODELS_BY_BRAND: dict[str, list[dict]] = {
             "ah": 20.0,
             "motor_w": 1500,
             "battery_type": "Graphene / Lead-Acid",
+            "price_usd": 890.0,
         },
     ],
     "Aima": [
+        {
+            "model": "Falcon S3",
+            "voltage": 72.0,
+            "ah": 26.0,
+            "motor_w": 1200,
+            "battery_type": "Graphene / Lead-Acid",
+            "price_usd": 950.0,
+        },
         {
             "model": "Liberty",
             "voltage": 72.0,
             "ah": 26.0,
             "motor_w": 1200,
             "battery_type": "Graphene / Lead-Acid",
+            "price_usd": 950.0,
         },
         {
             "model": "Q5 Hepburn",
@@ -168,6 +232,7 @@ SCOOTER_MODELS_BY_BRAND: dict[str, list[dict]] = {
             "ah": 30.0,
             "motor_w": 1200,
             "battery_type": "Lithium (LFP / NMC)",
+            "price_usd": 1150.0,
         },
         {
             "model": "Luna",
@@ -175,6 +240,7 @@ SCOOTER_MODELS_BY_BRAND: dict[str, list[dict]] = {
             "ah": 20.0,
             "motor_w": 800,
             "battery_type": "Graphene / Lead-Acid",
+            "price_usd": 650.0,
         },
     ],
     "Luyuan": [
@@ -184,6 +250,7 @@ SCOOTER_MODELS_BY_BRAND: dict[str, list[dict]] = {
             "ah": 23.0,
             "motor_w": 1500,
             "battery_type": "Graphene / Lead-Acid",
+            "price_usd": 850.0,
         },
     ],
 }

@@ -39,6 +39,7 @@ def test_onion_x3_graphene_vs_lithium():
     assert g_res.total_wh == 3240.0
     assert g_res.usable_pct == 68
     assert l_res.usable_pct == 85
+    assert l_res.charge_time_hours < g_res.charge_time_hours
     assert g_res.estimated_range_km < l_res.estimated_range_km
     assert g_res.charge_cost_khr == pytest.approx(1836.0, abs=1.0)
     assert g_res.ev_cost_per_100km_khr == pytest.approx(l_res.ev_cost_per_100km_khr, abs=5.0)

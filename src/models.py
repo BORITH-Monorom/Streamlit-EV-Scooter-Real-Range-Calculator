@@ -13,6 +13,7 @@ class ScooterSpec:
     ah: float
     motor_w: int
     battery_type: str = "Lithium (LFP / NMC)"
+    price_usd: float = 0.0
 
 
 @dataclass(frozen=True)
@@ -26,6 +27,7 @@ class RangeEstimate:
     estimated_wh_per_km: float
     charge_cost_khr: float
     charge_cost_usd: float
+    charge_time_hours: float
     ev_cost_per_100km_khr: float
     gas_cost_per_100km_khr: float
     savings_per_100km_khr: float
